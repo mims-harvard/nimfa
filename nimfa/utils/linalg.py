@@ -449,7 +449,9 @@ def _svd_left(X):
     """
     XtX = dot(X.T, X)
     if X.shape[1] > 1:
-        if '0.9' in scipy.version.version or '0.10' in scipy.version.version or '0.11' in scipy.version.version:
+        if '0.8' in scipy.version.version:
+            val, v_vec = sla.eigen_symmetric(XtX, k=X.shape[1] - 1)
+        else:
             # In scipy 0.9.0 ARPACK interface has changed. eigen_symmetric
             # routine was renamed to eigsh
             # http://docs.scipy.org/doc/scipy/reference/release.0.9.0.html#scipy-sparse
@@ -460,8 +462,7 @@ def _svd_left(X):
                 # converged results can be accessed
                 val = err.eigenvalues
                 v_vec = err.eigenvectors
-        else:
-            val, v_vec = sla.eigen_symmetric(XtX, k=X.shape[1] - 1)
+
     else:
         val, v_vec = nla.eigh(XtX.todense())
     # remove insignificant eigenvalues
