@@ -56,8 +56,8 @@ class Random_vcol(object):
             self.W = sp.lil_matrix((V.shape[0], self.rank))
             self.H = sp.lil_matrix((self.rank, V.shape[1]))
         else:
-            self.W = np.mat(np.zeros((V.shape[0], self.rank)))
-            self.H = np.mat(np.zeros((self.rank, V.shape[1])))
+            self.W = np.asmatrix(np.zeros((V.shape[0], self.rank)))
+            self.H = np.asmatrix(np.zeros((self.rank, V.shape[1])))
         for i in range(self.rank):
             self.W[:, i] = V[:, self.prng.randint(
                 low=0, high=V.shape[1], size=self.p_c)].mean(axis=1)
